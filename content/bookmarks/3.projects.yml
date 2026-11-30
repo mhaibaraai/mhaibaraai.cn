@@ -3,14 +3,14 @@ icon: i-lucide-folder-git-2
 order: 3
 description: 个人博客、GitHub 与 Movk 开源生态
 items:
-  - title: YiXuan 的开发随笔
-    url: https://mhaibaraai.cn/
-    description: 个人技术博客与文档站
-    tags: [blog, nuxt]
   - title: GitHub (@mhaibaraai)
     url: https://github.com/mhaibaraai
     description: 个人 GitHub 主页
     tags: [github, profile]
+  - title: YiXuan 的开发随笔
+    url: https://mhaibaraai.cn/
+    description: 个人技术博客与文档站
+    tags: [blog, nuxt]
   - title: Movk Nuxt
     url: https://nuxt.mhaibaraai.cn/
     description: Nuxt 与 Vue 应用开发工具包

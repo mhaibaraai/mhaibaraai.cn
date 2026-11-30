@@ -15,6 +15,14 @@ items:
     url: https://regex101.com
     description: 在线正则表达式调试
     tags: [regex, tools]
+  - title: Gmail
+    url: https://mail.google.com/
+    description: Google 电子邮箱服务
+    tags: [mail, google]
+  - title: Apple Account
+    url: https://account.apple.com/
+    description: Apple 账号管理与安全设置
+    tags: [account, apple]
   - title: SpotDown
     url: https://spotdown.org/zh1
     description: Spotify 歌曲与歌单下载器
