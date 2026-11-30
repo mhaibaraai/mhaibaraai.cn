@@ -1,0 +1,49 @@
+title: 可视化
+icon: i-lucide-globe
+order: 4
+description: GIS 地图、空间分析、三维与图表库
+items:
+  - title: Mapbox GL JS
+    url: https://docs.mapbox.com/mapbox-gl-js/
+    description: Mapbox 交互式矢量地图文档
+    tags: [gis, mapbox, docs]
+  - title: ArcGIS Maps SDK for JS
+    url: https://developers.arcgis.com/javascript/latest/
+    description: Esri 官方地图开发文档
+    tags: [gis, docs]
+  - title: Turf.js
+    url: https://turfjs.org/
+    description: 浏览器端空间地理分析库
+    tags: [gis, docs]
+  - title: gcoord
+    url: https://github.com/hujiulong/gcoord
+    description: 地理坐标系转换库（WGS84 / GCJ02 / BD09）
+    tags: [gis, utils]
+  - title: GeoScene 三维示例
+    url: https://doc.geoscene.cn/3dsamples/#/
+    description: GeoScene 三维功能展示平台
+    tags: [gis, 3d]
+  - title: SuperMap iServer API 参考
+    url: http://support.supermap.com.cn/DataWarehouse/WebDocHelp/iEdge/API/iServer_API_reference.htm
+    description: 超图 iServer 服务端 API 文档
+    tags: [gis, docs]
+  - title: 天地图 API
+    url: http://lbs.tianditu.gov.cn/home.html
+    description: 国家地理信息公共服务平台地图 API
+    tags: [gis, docs]
+  - title: OGC 电子学习文档
+    url: https://www.osgeo.cn/ogc-e-learning/index.html
+    description: OGC 开放地理空间标准教程
+    tags: [gis, docs]
+  - title: Three.js 文档
+    url: https://threejs.org/docs/index.html#manual/zh/introduction/Creating-a-scene
+    description: WebGL 3D 引擎中文指南
+    tags: [3d, docs]
+  - title: Makeapie ECharts
+    url: https://www.makeapie.cn/echarts
+    description: ECharts 社区图表可视化案例
+    tags: [charts, echarts]
+  - title: uPlot
+    url: https://github.com/leeoniya/uPlot
+    description: 轻量高性能时间序列图表库
+    tags: [charts, dataviz]

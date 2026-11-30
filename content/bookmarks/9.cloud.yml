@@ -1,0 +1,47 @@
+title: 云与网络
+icon: i-lucide-cloud
+order: 9
+description: 部署平台、云服务器、IP 检测与分流规则
+items:
+  - title: Cloudflare Dashboard
+    url: https://dash.cloudflare.com/
+    description: 域名、CDN 与边缘服务控制台
+    tags: [cloud, deploy]
+  - title: Vercel
+    url: https://vercel.com/dashboard
+    description: 前端部署与托管控制台
+    tags: [cloud, deploy]
+  - title: 阿里云
+    url: https://www.aliyun.com/
+    description: 阿里云云计算与人工智能平台
+    tags: [cloud, aliyun]
+  - title: DigitalOcean
+    url: https://www.digitalocean.com/
+    description: 开发者云服务器平台
+    tags: [cloud, vps]
+  - title: BandwagonHost VPS
+    url: https://bwh81.net/index.php
+    description: 搬瓦工 VPS 管理
+    tags: [vps]
+  - title: Net.Coffee IP 查询
+    url: https://ip.net.coffee/
+    description: IP 查询与分流测试
+    tags: [network, ip]
+  - title: IPinfo
+    url: https://ipinfo.io/
+    description: IP 地理位置与 ASN 查询
+    tags: [network, ip]
+  - title: Sukka RuleSet
+    url: https://ruleset.skk.moe/
+    description: 代理分流规则集
+    tags: [network, ruleset]
+  - title: WestData
+    url: https://wd-gold.com/clientarea.php
+    description: 网络节点客户控制台
+    tags: [network]
+    unlisted: true
+  - title: Decodo
+    url: https://dashboard.decodo.cn/
+    description: 代理服务控制台
+    tags: [network, proxy]
+    unlisted: true

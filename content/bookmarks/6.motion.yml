@@ -1,0 +1,25 @@
+title: 动效
+icon: i-lucide-wand-sparkles
+order: 6
+description: 动画库、CSS 动效与矢量动画素材
+items:
+  - title: Motion
+    url: https://motion.dev/
+    description: JavaScript & React 动画库
+    tags: [animation]
+  - title: "@vueuse/motion"
+    url: https://motion.vueuse.org/
+    description: Vue 组合式动画库
+    tags: [animation, vue]
+  - title: LottieFiles
+    url: https://lottiefiles.com/
+    description: 轻量级矢量动画素材库
+    tags: [animation, assets]
+  - title: Animate.css
+    url: https://animate.style/
+    description: 跨浏览器 CSS 动画库
+    tags: [css, animation]
+  - title: Hover.css
+    url: http://ianlunn.github.io/Hover/
+    description: CSS3 悬停动效集合
+    tags: [css, animation]

@@ -29,4 +29,11 @@ describe('resolveSearchTarget', () => {
   it('引擎 id 唯一', () => {
     expect(new Set(SEARCH_ENGINES.map(e => e.id)).size).toBe(SEARCH_ENGINES.length)
   })
+
+  it('支持 YouTube 搜索', () => {
+    const youtube = SEARCH_ENGINES.find(e => e.id === 'youtube')
+    expect(youtube).toBeDefined()
+    expect(youtube?.icon).toBe('i-simple-icons-youtube')
+    expect(resolveSearchTarget('nuxt 4 & vue', youtube!)).toBe('https://www.youtube.com/results?search_query=nuxt%204%20%26%20vue')
+  })
 })

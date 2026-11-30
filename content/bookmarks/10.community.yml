@@ -1,0 +1,18 @@
+title: 社区
+icon: i-lucide-book-open
+order: 10
+description: 技术交流社区与周刊博客
+items:
+  - title: LINUX DO
+    url: https://linux.do/
+    description: 技术与开源交流社区
+    tags: [community]
+  - title: V2EX
+    url: https://www.v2ex.com
+    description: 创意工作者与开发者社区
+    tags: [community]
+  - title: 阮一峰的网络日志
+    url: https://www.ruanyifeng.com/blog
+    description: 科技爱好者周刊与技术随笔
+    tags: [blog, 周刊]
+

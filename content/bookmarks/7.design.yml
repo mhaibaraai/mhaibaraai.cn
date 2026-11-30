@@ -1,0 +1,34 @@
+title: 设计
+icon: i-lucide-palette
+order: 7
+description: 图标库、配色与图像 / SVG 处理
+items:
+  - title: Icônes
+    url: https://icones.js.org
+    description: Iconify 图标检索工具
+    tags: [icons]
+  - title: iconfont
+    url: https://www.iconfont.cn/
+    description: 阿里巴巴矢量图标库
+    tags: [icons]
+  - title: Icon-Icons
+    url: https://icon-icons.com/
+    description: 免费 PNG/SVG/ICO 图标库
+    tags: [icons]
+  - title: Coolors
+    url: https://coolors.co/
+    description: 快速配色方案生成器
+    tags: [color, design]
+  - title: Squoosh
+    url: https://squoosh.app
+    description: 浏览器端图片压缩与格式转换
+    tags: [image, tools]
+  - title: Vectorizer.io
+    url: https://www.vectorizer.io/
+    description: 在线位图转矢量工具
+    tags: [svg, tools]
+  - title: Text-To-SVG
+    url: https://text-to-svg.com/
+    description: 文字转 SVG 路径工具
+    tags: [svg, tools]
+

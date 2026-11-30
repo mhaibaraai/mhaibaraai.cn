@@ -1,16 +1,33 @@
 title: AI
 icon: i-lucide-sparkles
 order: 2
-description: 大模型与 AI 工具
+description: 大模型对话、API 路由、编码助手与评测
 items:
   - title: Claude
     url: https://claude.ai
+    description: Anthropic 对话式 AI 助手
+    tags: [ai, chat]
   - title: ChatGPT
     url: https://chatgpt.com
+    description: OpenAI 对话式 AI 助手
+    tags: [ai, chat]
   - title: Gemini
     url: https://gemini.google.com
+    description: Google 多模态 AI 助手
+    tags: [ai, chat]
   - title: OpenRouter
     url: https://openrouter.ai
-    description: 多模型 API 聚合
-  - title: Hugging Face
-    url: https://huggingface.co
+    description: 多模型统一 API 聚合路由
+    tags: [ai, api]
+  - title: Artificial Analysis
+    url: https://artificialanalysis.ai/leaderboards/models
+    description: 主流大模型性能与价格评测榜单
+    tags: [ai, benchmark]
+  - title: Continue
+    url: https://continue.org.cn/
+    description: 开源 AI 代码助手
+    tags: [ai, code]
+  - title: LazySkills
+    url: https://lazyskills.sh/
+    description: Agent Skills 终端 UI 管理工具
+    tags: [ai, agent, cli]

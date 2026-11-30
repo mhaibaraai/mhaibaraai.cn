@@ -11,7 +11,8 @@ export const SEARCH_ENGINES: readonly SearchEngine[] = [
   { id: 'github', label: 'GitHub', icon: 'i-simple-icons-github', url: 'https://github.com/search?type=repositories&q=' },
   { id: 'npm', label: 'npm', icon: 'i-simple-icons-npm', url: 'https://www.npmjs.com/search?q=' },
   { id: 'mdn', label: 'MDN', icon: 'i-simple-icons-mdnwebdocs', url: 'https://developer.mozilla.org/zh-CN/search?q=' },
-  { id: 'bilibili', label: 'Bilibili', icon: 'i-simple-icons-bilibili', url: 'https://search.bilibili.com/all?keyword=' }
+  { id: 'bilibili', label: 'Bilibili', icon: 'i-simple-icons-bilibili', url: 'https://search.bilibili.com/all?keyword=' },
+  { id: 'youtube', label: 'YouTube', icon: 'i-simple-icons-youtube', url: 'https://www.youtube.com/results?search_query=' }
 ]
 
 const PROTOCOL = /^[a-z][\w+.-]*:\/\//i
