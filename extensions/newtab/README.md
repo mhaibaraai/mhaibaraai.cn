@@ -4,12 +4,24 @@
 
 ## 安装
 
-1. 打开 `chrome://extensions`，开启右上角「开发者模式」
-2. 点击「加载已解压的扩展程序」，选择本目录 `extensions/newtab`
-3. 新开标签页，Chrome 会询问是否保留该扩展对新标签页的更改，选择「保留」
-4. 在扩展管理中停用 Infinity 新标签页
+### 方式一：下载压缩包（推荐，免克隆仓库）
+
+1. 下载最新压缩包：[yixuan-start-newtab.zip](https://github.com/mhaibaraai/mhaibaraai.cn/releases/download/newtab-latest/yixuan-start-newtab.zip) 并解压，得到 `yixuan-start-newtab` 文件夹
+2. 打开 `chrome://extensions`，开启右上角「开发者模式」
+3. 点击「加载已解压的扩展程序」，选择解压出来的 `yixuan-start-newtab` 文件夹
+4. 新开标签页，Chrome 会询问是否保留该扩展对新标签页的更改，选择「保留」
+5. 若此前装过 Infinity，在扩展管理中停用即可
+
+### 方式二：从本地仓库加载
+
+若本地已有本仓库，直接选择 `extensions/newtab` 目录加载即可。
 
 更新扩展代码后，在 `chrome://extensions` 中点击刷新按钮即可；书签内容随站点部署自动更新，无需重新加载扩展。
+
+## 打包与发布
+
+- 本地打包：在仓库根目录执行 `pnpm pack:extension`，会在 `dist/yixuan-start-newtab.zip` 生成可上传网盘或 iCloud 的压缩包（不含 `README.md`）。
+- 自动发布：向 `main` 推送 `extensions/newtab/` 代码变更，或在 GitHub Actions 手动运行 `Release Extension` 工作流，会自动更新上方固定下载链接。
 
 ## Safari
 

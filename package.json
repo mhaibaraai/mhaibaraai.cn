@@ -26,6 +26,7 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "check:proxy": "node scripts/check-proxy-secrets.ts",
+    "pack:extension": "node scripts/pack-extension.ts",
     "test:e2e": "playwright test"
   },
   "dependencies": {
