@@ -1,0 +1,33 @@
+title: 项目
+icon: i-lucide-folder-git-2
+order: 3
+description: 个人博客、GitHub 与 Movk 开源生态
+items:
+  - title: YiXuan 的开发随笔
+    url: https://mhaibaraai.cn/
+    description: 个人技术博客与文档站
+    tags: [blog, nuxt]
+  - title: GitHub (@mhaibaraai)
+    url: https://github.com/mhaibaraai
+    description: 个人 GitHub 主页
+    tags: [github, profile]
+  - title: Movk Nuxt
+    url: https://nuxt.mhaibaraai.cn/
+    description: Nuxt 与 Vue 应用开发工具包
+    tags: [nuxt, docs]
+  - title: Movk Core
+    url: https://core.mhaibaraai.cn/
+    description: 现代 Vue.js 高性能实用工具集
+    tags: [vue, docs]
+  - title: Movk Nuxt Docs
+    url: https://docs.mhaibaraai.cn/
+    description: 为 Nuxt 写文档
+    tags: [nuxt, docs]
+  - title: Movk Maplibre
+    url: https://maplibre.mhaibaraai.cn/
+    description: 声明式 MapLibre GL 组件库
+    tags: [maplibre, gis, docs]
+  - title: Movk Sigma
+    url: https://sigma.mhaibaraai.cn/
+    description: 把知识图谱写成组件
+    tags: [sigma, graph, docs]

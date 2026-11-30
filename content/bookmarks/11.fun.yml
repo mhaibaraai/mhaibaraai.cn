@@ -1,0 +1,37 @@
+title: 娱乐
+icon: i-lucide-popcorn
+order: 11
+description: 视频、追剧、动漫与听歌
+items:
+  - title: Bilibili
+    url: https://www.bilibili.com
+    description: 视频弹幕与创作社区
+    tags: [video]
+  - title: YouTube
+    url: https://www.youtube.com
+    description: 全球视频分享平台
+    tags: [video]
+  - title: Lyrimuse
+    url: https://github.com/yudaotor/lyrimuse
+    description: 开源 macOS 桌面逐字歌词应用
+    tags: [music, macos]
+  - title: 独播库
+    url: https://www.dbku.tv/
+    description: 在线影视剧播放站
+    tags: [video]
+  - title: 追剧么
+    url: https://zhuiju.me/
+    description: 在线影视剧追踪与观看
+    tags: [video]
+  - title: Libvio 发布页
+    url: https://libviogroup.github.io/
+    description: 影视站点导航发布页
+    tags: [video]
+  - title: AGE动漫
+    url: https://m.agedongman.net/
+    description: 在线动漫站
+    tags: [anime]
+  - title: 墨魚手記
+    url: https://ddgksf2013.top/
+    description: 实用资源与脚本入口
+    tags: [resources]

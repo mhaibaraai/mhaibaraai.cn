@@ -1,0 +1,33 @@
+title: 开源库
+icon: i-lucide-blocks
+order: 5
+description: 编辑器、文档解析、代码高亮与 UnJS 工具库
+items:
+  - title: Comark
+    url: https://github.com/comarkdown/comark
+    description: 支持流式输出的 MDC Markdown 解析渲染器
+    tags: [markdown, mdc]
+  - title: Shiki 中文文档
+    url: https://shiki-zh-docs.vercel.app/
+    description: 基于 TextMate 语法的代码高亮工具
+    tags: [docs, tools]
+  - title: Tiptap
+    url: https://tiptap.dev/
+    description: 无头富文本编辑器套件
+    tags: [editor]
+  - title: DOCX Editor
+    url: https://www.docx-editor.dev/
+    description: 开源浏览器端 Word (.docx) 编辑器
+    tags: [editor, docx]
+  - title: EmbedPDF
+    url: https://www.embedpdf.com/
+    description: 基于 PDFium Wasm 的开源 PDF 阅读组件
+    tags: [pdf, component]
+  - title: unjs/ufo
+    url: https://github.com/unjs/ufo
+    description: UnJS URL 解析、拼接与规范化工具库
+    tags: [unjs, utils]
+  - title: unjs/scule
+    url: https://github.com/unjs/scule
+    description: UnJS 字符串命名风格转换库
+    tags: [unjs, utils]
