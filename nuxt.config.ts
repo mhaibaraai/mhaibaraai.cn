@@ -103,7 +103,8 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      version: pkg.version
+      version: pkg.version,
+      siteUrl: SITE_URL
     }
   },
 
