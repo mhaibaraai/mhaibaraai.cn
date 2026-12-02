@@ -19,9 +19,9 @@ test('首页展示新栏目并链接到各栏目首篇', async ({ page }) => {
   const section = page.locator('section').filter({ has: page.getByText('Sections / 栏目', { exact: true }) })
   const sections = [
     ['Nuxt 工程', featuredNote, 3],
-    ['部署与运维', '/docs/deployment/docker', 6],
+    ['部署与运维', '/docs/deployment/docker', 7],
     ['平台集成', '/docs/platforms/iserver', 2],
-    ['开发环境与工具', '/docs/tools/pnpm', 1]
+    ['开发环境与工具', '/docs/tools/pnpm', 2]
   ] as const
   await expect(section.getByRole('link')).toHaveCount(sections.length)
   for (const [title, path, count] of sections) {
