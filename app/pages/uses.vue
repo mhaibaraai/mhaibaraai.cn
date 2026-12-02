@@ -1,12 +1,12 @@
 <script setup lang="ts">
 const { data } = await useAsyncData('uses', () => queryCollection('uses').first())
 
-useSeoMeta({ title: 'Uses', description: '日常在用的硬件、软件、浏览器与网络工具。' })
+useSeoMeta({ title: 'Uses', description: '日常工作流使用的硬件、软件与效率工具清单。' })
 </script>
 
 <template>
   <UContainer class="py-12 lg:py-16">
-    <PageMasthead kicker="Uses / 装备与软件" title="Uses" description="日常在用的硬件、软件与工具。好用的东西值得被记录。" />
+    <PageMasthead kicker="Uses / 装备与软件" title="Uses" description="日常工作流里的硬件、软件与效率工具。顺手的东西值得留档。" />
 
     <section v-for="(group, index) in data?.groups" :key="group.title" class="grid gap-6 border-t border-inverted py-10 lg:grid-cols-12">
       <MotionReveal class="lg:col-span-3">

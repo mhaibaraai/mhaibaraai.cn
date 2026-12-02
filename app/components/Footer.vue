@@ -19,7 +19,7 @@ const columns = computed(() => [
             YiXuan<span class="text-primary">.</span>
           </p>
           <p class="mt-4 max-w-sm text-muted">
-            从代码片段到架构思考，记录成为更优秀全栈工程师路上的一切。
+            工程笔记、开源项目与日常工具，一份持续修订的个人索引。
           </p>
         </div>
 

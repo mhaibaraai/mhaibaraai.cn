@@ -1,16 +1,16 @@
 {
-  "name": "mhaibaraai.cn",
+  "name": "me",
   "type": "module",
   "version": "1.1.0",
   "private": true,
   "packageManager": "pnpm@12.23.0",
-  "description": "一个专注于技术分享与知识沉淀的个人网站。",
+  "description": "YiXuan 的个人站：工程笔记、开源项目、书签与配置 · Personal site, engineering notes, projects & digital index built with Nuxt 4.",
   "author": "Yixuan <mhaibaraai@gmail.com>",
   "license": "MIT",
-  "homepage": "https://mhaibaraai.cn",
+  "homepage": "https://mhaibaraai.me",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mhaibaraai/mhaibaraai.cn.git"
+    "url": "git+https://github.com/mhaibaraai/me.git"
   },
   "sideEffects": false,
   "scripts": {

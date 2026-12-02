@@ -33,7 +33,7 @@ const season = computed(() => ['冬', '冬', '春', '春', '春', '夏', '夏', 
       <div class="rule-double mt-4" />
 
       <h1 class="font-display mt-6 font-black leading-[0.9] text-highlighted text-[clamp(4.5rem,17vw,15rem)] tracking-tighter">
-        <MotionRevealText text="开发随笔" :stagger="0.08" />
+        <MotionRevealText text="YiXuan" :stagger="0.08" />
         <Motion
           as="span"
           class="text-primary inline-block"
@@ -48,7 +48,7 @@ const season = computed(() => ['冬', '冬', '春', '春', '春', '夏', '夏', 
       <div class="mt-10 grid gap-10 lg:grid-cols-12">
         <MotionReveal :delay="0.5" class="lg:col-span-5">
           <p class="font-display text-2xl/snug italic sm:text-3xl/snug text-toned text-pretty">
-            从代码片段到架构思考，这里是我在成为更优秀全栈工程师路上的所有笔记。
+            写代码、造工具、整理秩序。这里是我的工程笔记、开源项目与日常索引。
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
             <UButton to="/docs" size="lg" trailing-icon="i-lucide-arrow-right">

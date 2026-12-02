@@ -1,12 +1,12 @@
 <script setup lang="ts">
 const { data } = await useAsyncData('friends', () => queryCollection('friends').first())
 
-useSeoMeta({ title: '友链', description: '朋友们的站点。' })
+useSeoMeta({ title: '友链', description: '常读的独立博客与朋友们的个人站点。' })
 </script>
 
 <template>
   <UContainer class="py-12 lg:py-16">
-    <PageMasthead kicker="Friends / 友链" title="友链" description="互相关注的朋友与常读的博客。欢迎在留言板交换友链。" />
+    <PageMasthead kicker="Friends / 友链" title="友链" description="互相关注的朋友与常读的独立站点，欢迎在留言板交换友链。" />
 
     <ul class="grid gap-px border border-default bg-(--ui-border) sm:grid-cols-2 lg:grid-cols-3">
       <MotionReveal

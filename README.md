@@ -1,6 +1,6 @@
-[![og](https://mhaibaraai.cn/og-image.png)](https://mhaibaraai.cn/)
+[![og](https://mhaibaraai.me/og-image.png)](https://mhaibaraai.me/)
 
-> YiXuan 的开发随笔：技术笔记、书签、配置与项目。
+> YiXuan 的个人站：工程笔记、开源项目、常用书签与日常配置。
 
 [![Version][version-src]][version-href]
 [![License][license-src]][license-href]
@@ -10,14 +10,14 @@
 
 | 路由 | 内容 |
 | --- | --- |
-| `/docs` | 技术笔记：前端基础、Vue、Nuxt、Java、实践指南、工具集、工作总结 |
+| `/docs` | 技术笔记：Nuxt 工程、部署与运维、平台集成、开发环境与工具 |
 | `/bookmarks` | 按分类整理的常用站点 |
 | `/start` | 浏览器起始页（Chrome 扩展 / Safari 主页） |
-| `/config` | Surge、Quantumult X 脱敏模板与规则集，Dotfiles |
+| `/config` | Surge、Quantumult X 脱敏模板与规则集，VS Code / Claude Code / iTerm2 配置 |
 | `/projects` | 开源项目与 GitHub 贡献热力图 |
 | `/now`、`/uses`、`/shelf`、`/friends`、`/guestbook` | 此刻、装备、书影音、友链、留言板 |
 
-订阅：[RSS](https://mhaibaraai.cn/rss.xml) · [llms.txt](https://mhaibaraai.cn/llms.txt) · [llms-full.txt](https://mhaibaraai.cn/llms-full.txt)
+订阅：[RSS](https://mhaibaraai.me/rss.xml) · [llms.txt](https://mhaibaraai.me/llms.txt) · [llms-full.txt](https://mhaibaraai.me/llms-full.txt)
 
 ## 技术栈
 
@@ -47,9 +47,9 @@ Chrome 新标签页扩展见 [extensions/newtab](./extensions/newtab/README.md)�
 
 <!-- Badges -->
 
-[version-src]: https://img.shields.io/github/package-json/v/mhaibaraai/mhaibaraai.cn?style=flat&colorA=080f12&colorB=d64b34
-[version-href]: https://github.com/mhaibaraai/mhaibaraai.cn
-[license-src]: https://img.shields.io/github/license/mhaibaraai/mhaibaraai.cn.svg?style=flat&colorA=080f12&colorB=d64b34
-[license-href]: https://github.com/mhaibaraai/mhaibaraai.cn/blob/main/LICENSE
+[version-src]: https://img.shields.io/github/package-json/v/mhaibaraai/me?style=flat&colorA=080f12&colorB=d64b34
+[version-href]: https://github.com/mhaibaraai/me
+[license-src]: https://img.shields.io/github/license/mhaibaraai/me.svg?style=flat&colorA=080f12&colorB=d64b34
+[license-href]: https://github.com/mhaibaraai/me/blob/main/LICENSE
 [nuxt-src]: https://img.shields.io/badge/Nuxt-020420?logo=nuxt
 [nuxt-href]: https://nuxt.com

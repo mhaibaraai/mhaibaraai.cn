@@ -1,34 +1,34 @@
 items:
   - name: Movk Nuxt Docs
     repo: mhaibaraai/movk-nuxt-docs
-    url: https://docs.mhaibaraai.cn
+    url: https://docs.mhaibaraai.me
     icon: i-lucide-book-open-text
     description: 由 Nuxt UI 与 Nuxt Content 驱动的文档主题，内置组件文档自动生成、AI 聊天、MCP Server、SEO 与全文搜索。
     tags: [Nuxt, Docs, AI]
     featured: true
   - name: Movk Nuxt
     repo: mhaibaraai/movk-nuxt
-    url: https://nuxt.mhaibaraai.cn
+    url: https://nuxt.mhaibaraai.me
     icon: i-lucide-blocks
     description: 构建在 Nuxt UI 之上的 UI 工程套件：Schema 驱动的 AutoForm（Zod v4）、功能完备的 DataTable 与 Composables。
     tags: [Nuxt UI, Form, Table]
     featured: true
   - name: Movk MapLibre
     repo: mhaibaraai/movk-maplibre
-    url: https://maplibre.mhaibaraai.cn
+    url: https://maplibre.mhaibaraai.me
     icon: i-lucide-map
     description: 声明式 MapLibre GL 封装：组件 + Composables，内置 3D 建筑、动态效果、绘制与多坐标系本土化支持。
     tags: [GIS, Vue, Nuxt]
     featured: true
   - name: Movk Sigma.js
     repo: mhaibaraai/movk-sigmajs
-    url: https://sigma.mhaibaraai.cn
+    url: https://sigma.mhaibaraai.me
     icon: i-lucide-waypoints
     description: 基于 sigma v4 的知识图谱可视化库，提供 Nuxt 模块与 Vue 3 / Vite 插件。
     tags: [Graph, Visualization]
   - name: Movk Core
     repo: mhaibaraai/movk-core
-    url: https://core.mhaibaraai.cn
+    url: https://core.mhaibaraai.me
     icon: i-lucide-cpu
     description: 为现代 Vue.js 应用打造的高性能工具函数与组合式函数集合。
     tags: [Vue, Utils]

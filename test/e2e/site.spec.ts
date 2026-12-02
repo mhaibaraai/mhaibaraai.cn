@@ -5,7 +5,7 @@ const featuredRaw = `/raw${featuredNote}.md`
 
 test('首页展示刊头与最近更新', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(/开发随笔/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(/YiXuan/)
   await expect(page.getByText('本期要目')).toBeVisible()
   const firstLine = page.locator('ol').first().getByRole('link').first()
   const href = await firstLine.getAttribute('href')
@@ -19,9 +19,9 @@ test('首页展示新栏目并链接到各栏目首篇', async ({ page }) => {
   const section = page.locator('section').filter({ has: page.getByText('Sections / 栏目', { exact: true }) })
   const sections = [
     ['Nuxt 工程', featuredNote, 3],
-    ['部署与运维', '/docs/deployment/docker', 6],
+    ['部署与运维', '/docs/deployment/docker', 7],
     ['平台集成', '/docs/platforms/iserver', 2],
-    ['开发环境与工具', '/docs/tools/pnpm', 1]
+    ['开发环境与工具', '/docs/tools/pnpm', 2]
   ] as const
   await expect(section.getByRole('link')).toHaveCount(sections.length)
   for (const [title, path, count] of sections) {
@@ -83,7 +83,7 @@ test('快捷键打开全站搜索', async ({ page }) => {
 
 test('Surge 一键安装链接指向模板', async ({ page }) => {
   await page.goto('/config/surge')
-  await expect(page.getByRole('link', { name: /一键安装配置/ })).toHaveAttribute('href', /^surge:\/\/\/install-config\?url=https%3A%2F%2Fmhaibaraai\.cn%2Fproxy%2Fsurge%2Ftemplate\.conf$/)
+  await expect(page.getByRole('link', { name: /一键安装配置/ })).toHaveAttribute('href', /^surge:\/\/\/install-config\?url=https%3A%2F%2Fmhaibaraai\.me%2Fproxy%2Fsurge%2Ftemplate\.conf$/)
 })
 
 test('起始页允许被扩展内嵌', async ({ request }) => {
@@ -97,7 +97,7 @@ test('笔记提供 Markdown 原文', async ({ request }) => {
   expect(response.headers()['content-type']).toContain('text/markdown')
   const body = await response.text()
   expect(body).toContain('# Nuxt UI componentDetection 漏检')
-  expect(body).toContain(`canonical_url: "https://mhaibaraai.cn${featuredNote}"`)
+  expect(body).toContain(`canonical_url: "https://mhaibaraai.me${featuredNote}"`)
 })
 
 test('Markdown 发现入口包含现存笔记与配置页', async ({ request }) => {
@@ -128,8 +128,10 @@ test('RSS 输出最近的笔记', async ({ request }) => {
   const response = await request.get('/rss.xml')
   expect(response.headers()['content-type']).toContain('application/rss+xml')
   const body = await response.text()
-  expect(body).toContain('<title>YiXuan 的开发随笔</title>')
+  expect(body).toContain('<title>YiXuan</title>')
   expect(body.match(/<item>/g)?.length).toBeGreaterThan(0)
+  expect(body).toMatch(/<link>https:\/\/mhaibaraai\.me\/docs\//)
+  expect(body).toMatch(/<guid[^>]*>https:\/\/mhaibaraai\.cn\/docs\//)
 })
 
 test('未知路径显示 404 页面', async ({ page }) => {

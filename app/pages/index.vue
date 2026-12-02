@@ -6,7 +6,7 @@ const { data: notes } = await useAsyncData('home-latest', () =>
     .where('path', 'NOT LIKE', '%/.navigation')
     .select('path', 'stem', 'title', 'description', 'meta')
     .all(), {
-  transform: data => sortNotesByDate(data).slice(0, 7)
+  transform: data => sortNotesByDate(data).slice(0, 5)
 })
 
 const { data: projects } = await useAsyncData('home-projects', () => queryCollection('projects').first(), {
@@ -30,8 +30,8 @@ const site = useSiteConfig()
 
 useSeoMeta({
   titleTemplate: '%s',
-  title: site.name,
-  description: 'YiXuan 的技术博客——分享 Vue、Nuxt、TypeScript、Java 全栈开发经验，从代码片段到架构思考，记录成长为优秀工程师路上的每一步。'
+  title: `${site.name} — 工程笔记、开源与个人索引`,
+  description: 'YiXuan 的个人站与数字索引。收录 Nuxt 工程、部署运维、平台集成与开发工具手记，以及 Movk 开源项目、常用书签、配置模板与日常记录。'
 })
 </script>
 
@@ -39,7 +39,7 @@ useSeoMeta({
   <div>
     <HomeCover :lines="latest.slice(0, 5)" />
     <HomeMarquee :items="marquee" />
-    <HomeLatest :notes="latest" />
+    <HomeLatest :notes="latest.slice(0, 4)" />
     <HomeSections :sections="sections" />
     <HomeProjects :projects="projects ?? []" />
     <HomeToolbox :now="now ?? undefined" />

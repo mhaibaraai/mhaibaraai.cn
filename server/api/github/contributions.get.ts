@@ -51,7 +51,7 @@ export default defineCachedEventHandler(async (event): Promise<Contributions | n
   try {
     const raw = await $fetch('https://api.github.com/graphql', {
       method: 'POST',
-      headers: { 'Authorization': `Bearer ${githubToken}`, 'User-Agent': 'mhaibaraai.cn' },
+      headers: { 'Authorization': `Bearer ${githubToken}`, 'User-Agent': 'mhaibaraai.me' },
       body: { query: QUERY, variables: { login: 'mhaibaraai' } }
     })
     const calendar = responseSchema.parse(raw).data.user.contributionsCollection.contributionCalendar

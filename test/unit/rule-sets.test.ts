@@ -12,6 +12,6 @@ describe('RULE_SETS', () => {
   })
 
   it('拼接规则集地址', () => {
-    expect(ruleSetUrl('https://mhaibaraai.cn', 'quantumult-x', 'ai')).toBe('https://mhaibaraai.cn/proxy/rules/quantumult-x/ai.list')
+    expect(ruleSetUrl('https://mhaibaraai.me', 'quantumult-x', 'ai')).toBe('https://mhaibaraai.me/proxy/rules/quantumult-x/ai.list')
   })
 })

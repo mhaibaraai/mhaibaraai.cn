@@ -24,7 +24,7 @@ export default defineCachedEventHandler(async (event) => {
       const data = await $fetch(`https://api.github.com/repos/${repo}`, {
         headers: {
           'Accept': 'application/vnd.github+json',
-          'User-Agent': 'mhaibaraai.cn',
+          'User-Agent': 'mhaibaraai.me',
           ...(githubToken ? { Authorization: `Bearer ${githubToken}` } : {})
         }
       })

@@ -1,6 +1,6 @@
 /* global chrome */
-const START_URL = 'https://mhaibaraai.cn/start'
-const BOOKMARKS_URL = 'https://mhaibaraai.cn/api/bookmarks.json'
+const START_URL = 'https://mhaibaraai.me/start'
+const BOOKMARKS_URL = 'https://mhaibaraai.me/api/bookmarks.json'
 const CACHE_KEY = 'bookmarks'
 const TIMEOUT_MS = 2500
 

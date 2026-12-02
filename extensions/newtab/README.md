@@ -1,12 +1,12 @@
 # YiXuan Start（Chrome 新标签页扩展）
 
-用 [mhaibaraai.cn/start](https://mhaibaraai.cn/start) 替换 Chrome 新标签页。打开新标签页时先拉取书签 JSON 并缓存，站点可达则全屏加载起始页，离线或超时则用缓存渲染极简书签列表。
+用 [mhaibaraai.me/start](https://mhaibaraai.me/start) 替换 Chrome 新标签页。打开新标签页时先拉取书签 JSON 并缓存，站点可达则全屏加载起始页，离线或超时则用缓存渲染极简书签列表。
 
 ## 安装
 
 ### 方式一：下载压缩包（推荐，免克隆仓库）
 
-1. 下载最新压缩包：[yixuan-start-newtab.zip](https://github.com/mhaibaraai/mhaibaraai.cn/releases/download/newtab-latest/yixuan-start-newtab.zip) 并解压，得到 `yixuan-start-newtab` 文件夹
+1. 下载最新压缩包：[yixuan-start-newtab.zip](https://github.com/mhaibaraai/me/releases/download/newtab-latest/yixuan-start-newtab.zip) 并解压，得到 `yixuan-start-newtab` 文件夹
 2. 打开 `chrome://extensions`，开启右上角「开发者模式」
 3. 点击「加载已解压的扩展程序」，选择解压出来的 `yixuan-start-newtab` 文件夹
 4. 新开标签页，Chrome 会询问是否保留该扩展对新标签页的更改，选择「保留」
@@ -25,7 +25,7 @@
 
 ## Safari
 
-Safari 不需要扩展：设置 → 通用 → 主页填写 `https://mhaibaraai.cn/start`，并将「新窗口打开方式」与「新标签页打开方式」都设为「主页」。
+Safari 不需要扩展：设置 → 通用 → 主页填写 `https://mhaibaraai.me/start`，并将「新窗口打开方式」与「新标签页打开方式」都设为「主页」。
 
 ## 说明
 

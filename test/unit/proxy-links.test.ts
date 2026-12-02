@@ -3,8 +3,8 @@ import { qxAddResourceUrl, surgeInstallUrl } from '~/utils/proxy-links'
 
 describe('surgeInstallUrl', () => {
   it('编码配置地址', () => {
-    expect(surgeInstallUrl('https://mhaibaraai.cn/proxy/surge/template.conf?v=1&a=b'))
-      .toBe('surge:///install-config?url=https%3A%2F%2Fmhaibaraai.cn%2Fproxy%2Fsurge%2Ftemplate.conf%3Fv%3D1%26a%3Db')
+    expect(surgeInstallUrl('https://mhaibaraai.me/proxy/surge/template.conf?v=1&a=b'))
+      .toBe('surge:///install-config?url=https%3A%2F%2Fmhaibaraai.me%2Fproxy%2Fsurge%2Ftemplate.conf%3Fv%3D1%26a%3Db')
   })
 
   it('拒绝非 https 地址', () => {
@@ -14,11 +14,11 @@ describe('surgeInstallUrl', () => {
 
 describe('qxAddResourceUrl', () => {
   it('生成 add-resource 链接并携带 tag 与 policy', () => {
-    const url = qxAddResourceUrl('filter_remote', [{ url: 'https://mhaibaraai.cn/proxy/rules/dev.list', tag: '开发', policy: 'Proxy' }])
+    const url = qxAddResourceUrl('filter_remote', [{ url: 'https://mhaibaraai.me/proxy/rules/dev.list', tag: '开发', policy: 'Proxy' }])
     const [scheme, query] = url.split('?remote-resource=')
     expect(scheme).toBe('quantumult-x:///add-resource')
     expect(JSON.parse(decodeURIComponent(query!))).toEqual({
-      filter_remote: ['https://mhaibaraai.cn/proxy/rules/dev.list, tag=开发, force-policy=Proxy, enabled=true']
+      filter_remote: ['https://mhaibaraai.me/proxy/rules/dev.list, tag=开发, force-policy=Proxy, enabled=true']
     })
   })
 

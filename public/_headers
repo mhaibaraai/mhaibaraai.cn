@@ -11,3 +11,6 @@
 
 /rss.xml
   Content-Type: application/rss+xml; charset=utf-8
+
+/proxy/*
+  Content-Type: text/plain; charset=utf-8
