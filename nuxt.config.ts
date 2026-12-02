@@ -1,6 +1,6 @@
 import pkg from './package.json'
 
-const SITE_URL = 'https://mhaibaraai.cn'
+const SITE_URL = pkg.homepage
 const SITE_NAME = 'YiXuan 的开发随笔'
 const localD1Id = '00000000-0000-0000-0000-000000000000'
 const databaseId = process.env.CLOUDFLARE_D1_DATABASE_ID || localD1Id
@@ -157,7 +157,7 @@ export default defineNuxtConfig({
   },
 
   mcp: {
-    name: 'mhaibaraai.cn',
+    name: 'mhaibaraai.me',
     browserRedirect: '/docs'
   },
 

@@ -28,7 +28,7 @@ pnpm check:proxy  # 单独运行敏感信息扫描
 
 - **Layer 提供**：`/docs/**` 文档页与 `docs` 集合、页头外壳（搜索、主题面板、颜色模式、文档栏目条）、文档侧栏与目录、⌘K 搜索、SEO 与 OG 图片、sitemap / robots、`llms.txt` / `llms-full.txt`、`/raw/**.md`、MCP Server、`/.well-known/*` 代理发现，以及字体、vermilion / paper 配色与 `kicker`、`rule`、`link-wipe` 等工具类
 - **站点自有**：首页（`app/pages/index.vue` 覆盖 layer 首页）、书签、起始页、配置中心、项目、Now / Uses / 书影音 / 友链 / 留言板（Giscus）、RSS、代理规则集与模板
-- 覆盖 layer 组件只使用其[覆盖契约](https://docs.mhaibaraai.cn/docs/guide/customization)中列出的组件；当前覆盖 `HeaderCenter`（主导航 + 更多）与 `Footer`
+- 覆盖 layer 组件只使用其[覆盖契约](https://docs.mhaibaraai.me/docs/guide/customization)中列出的组件；当前覆盖 `HeaderCenter`（主导航 + 更多）与 `Footer`
 - AI Chat 已显式关闭（`aiChat.enabled: false`），开启需安装其可选依赖
 
 ### 目录结构

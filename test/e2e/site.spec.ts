@@ -83,7 +83,7 @@ test('快捷键打开全站搜索', async ({ page }) => {
 
 test('Surge 一键安装链接指向模板', async ({ page }) => {
   await page.goto('/config/surge')
-  await expect(page.getByRole('link', { name: /一键安装配置/ })).toHaveAttribute('href', /^surge:\/\/\/install-config\?url=https%3A%2F%2Fmhaibaraai\.cn%2Fproxy%2Fsurge%2Ftemplate\.conf$/)
+  await expect(page.getByRole('link', { name: /一键安装配置/ })).toHaveAttribute('href', /^surge:\/\/\/install-config\?url=https%3A%2F%2Fmhaibaraai\.me%2Fproxy%2Fsurge%2Ftemplate\.conf$/)
 })
 
 test('起始页允许被扩展内嵌', async ({ request }) => {
@@ -97,7 +97,7 @@ test('笔记提供 Markdown 原文', async ({ request }) => {
   expect(response.headers()['content-type']).toContain('text/markdown')
   const body = await response.text()
   expect(body).toContain('# Nuxt UI componentDetection 漏检')
-  expect(body).toContain(`canonical_url: "https://mhaibaraai.cn${featuredNote}"`)
+  expect(body).toContain(`canonical_url: "https://mhaibaraai.me${featuredNote}"`)
 })
 
 test('Markdown 发现入口包含现存笔记与配置页', async ({ request }) => {
@@ -130,6 +130,8 @@ test('RSS 输出最近的笔记', async ({ request }) => {
   const body = await response.text()
   expect(body).toContain('<title>YiXuan 的开发随笔</title>')
   expect(body.match(/<item>/g)?.length).toBeGreaterThan(0)
+  expect(body).toMatch(/<link>https:\/\/mhaibaraai\.me\/docs\//)
+  expect(body).toMatch(/<guid[^>]*>https:\/\/mhaibaraai\.cn\/docs\//)
 })
 
 test('未知路径显示 404 页面', async ({ page }) => {

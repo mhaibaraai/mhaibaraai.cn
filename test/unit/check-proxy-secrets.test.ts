@@ -15,7 +15,7 @@ loglevel = notify
 Proxy = select, policy-path=YOUR_SUBSCRIPTION_URL, update-interval=86400
 
 [Rule]
-RULE-SET,https://mhaibaraai.cn/proxy/rules/dev.list,Proxy
+RULE-SET,https://mhaibaraai.me/proxy/rules/dev.list,Proxy
 `
 
 describe('findSecrets', () => {

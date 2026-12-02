@@ -1,4 +1,4 @@
-[![og](https://mhaibaraai.cn/og-image.png)](https://mhaibaraai.cn/)
+[![og](https://mhaibaraai.me/og-image.png)](https://mhaibaraai.me/)
 
 > YiXuan 的开发随笔：技术笔记、书签、配置与项目。
 
@@ -17,7 +17,7 @@
 | `/projects` | 开源项目与 GitHub 贡献热力图 |
 | `/now`、`/uses`、`/shelf`、`/friends`、`/guestbook` | 此刻、装备、书影音、友链、留言板 |
 
-订阅：[RSS](https://mhaibaraai.cn/rss.xml) · [llms.txt](https://mhaibaraai.cn/llms.txt) · [llms-full.txt](https://mhaibaraai.cn/llms-full.txt)
+订阅：[RSS](https://mhaibaraai.me/rss.xml) · [llms.txt](https://mhaibaraai.me/llms.txt) · [llms-full.txt](https://mhaibaraai.me/llms-full.txt)
 
 ## 技术栈
 
@@ -47,9 +47,9 @@ Chrome 新标签页扩展见 [extensions/newtab](./extensions/newtab/README.md)�
 
 <!-- Badges -->
 
-[version-src]: https://img.shields.io/github/package-json/v/mhaibaraai/mhaibaraai.cn?style=flat&colorA=080f12&colorB=d64b34
-[version-href]: https://github.com/mhaibaraai/mhaibaraai.cn
-[license-src]: https://img.shields.io/github/license/mhaibaraai/mhaibaraai.cn.svg?style=flat&colorA=080f12&colorB=d64b34
-[license-href]: https://github.com/mhaibaraai/mhaibaraai.cn/blob/main/LICENSE
+[version-src]: https://img.shields.io/github/package-json/v/mhaibaraai/me?style=flat&colorA=080f12&colorB=d64b34
+[version-href]: https://github.com/mhaibaraai/me
+[license-src]: https://img.shields.io/github/license/mhaibaraai/me.svg?style=flat&colorA=080f12&colorB=d64b34
+[license-href]: https://github.com/mhaibaraai/me/blob/main/LICENSE
 [nuxt-src]: https://img.shields.io/badge/Nuxt-020420?logo=nuxt
 [nuxt-href]: https://nuxt.com

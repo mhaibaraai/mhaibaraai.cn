@@ -89,7 +89,7 @@ useSeoMeta({ title: '起始页', robots: 'noindex, nofollow' })
 
       <footer class="mt-auto pt-12 flex justify-between kicker">
         <NuxtLink to="/bookmarks" target="_top" class="link-wipe">管理书签</NuxtLink>
-        <span>mhaibaraai.cn/start</span>
+        <span>mhaibaraai.me/start</span>
       </footer>
     </UContainer>
   </div>
