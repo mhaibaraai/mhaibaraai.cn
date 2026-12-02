@@ -48,7 +48,7 @@ export default defineNuxtConfig({
         wrangler: {
           d1_databases: [{
             binding: 'DB',
-            database_name: 'mhaibaraai-cn-content',
+            database_name: 'me-content',
             database_id: databaseId
           }]
         }

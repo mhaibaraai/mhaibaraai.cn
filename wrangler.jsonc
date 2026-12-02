@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "mhaibaraai-cn",
+  "name": "me",
   "keep_vars": true,
   "observability": {
     "enabled": true,
