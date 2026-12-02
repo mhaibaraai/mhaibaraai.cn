@@ -7,9 +7,9 @@ items:
     url: https://github.com/mhaibaraai
     description: 个人 GitHub 主页
     tags: [github, profile]
-  - title: YiXuan 的开发随笔
+  - title: YiXuan
     url: https://mhaibaraai.me/
-    description: 个人技术博客与文档站
+    description: 个人站：工程笔记、开源项目与日常索引
     tags: [blog, nuxt]
   - title: Movk Nuxt
     url: https://nuxt.mhaibaraai.me/

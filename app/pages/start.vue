@@ -17,7 +17,7 @@ const greeting = computed(() => {
 })
 const issue = computed(() => getIssue(now.value, appConfig.site.since))
 
-useSeoMeta({ title: '起始页', robots: 'noindex, nofollow' })
+useSeoMeta({ title: '起始页', description: '个人浏览器起始页，集成快捷搜索与常用书签。', robots: 'noindex, nofollow' })
 </script>
 
 <template>

@@ -5,12 +5,12 @@ const { giscus } = useAppConfig()
 const colorMode = useColorMode()
 const ready = computed(() => Boolean(giscus.categoryId))
 
-useSeoMeta({ title: '留言板', description: '留下一句话、一个问题，或交换友链。' })
+useSeoMeta({ title: '留言板', description: '留下一句话、提问交流，或在这里交换友链。' })
 </script>
 
 <template>
   <UContainer class="py-12 lg:py-16">
-    <PageMasthead kicker="Guestbook / 留言板" title="留言板" description="留下一句话、一个问题，或交换友链。评论基于 GitHub Discussions。" />
+    <PageMasthead kicker="Guestbook / 留言板" title="留言板" description="留下一句话、一个问题，或交换友链。评论托管于 GitHub Discussions。" />
 
     <div class="border-t border-inverted pt-10 max-w-3xl">
       <ClientOnly v-if="ready">

@@ -5,7 +5,7 @@ const featuredRaw = `/raw${featuredNote}.md`
 
 test('首页展示刊头与最近更新', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(/开发随笔/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(/YiXuan/)
   await expect(page.getByText('本期要目')).toBeVisible()
   const firstLine = page.locator('ol').first().getByRole('link').first()
   const href = await firstLine.getAttribute('href')
@@ -128,7 +128,7 @@ test('RSS 输出最近的笔记', async ({ request }) => {
   const response = await request.get('/rss.xml')
   expect(response.headers()['content-type']).toContain('application/rss+xml')
   const body = await response.text()
-  expect(body).toContain('<title>YiXuan 的开发随笔</title>')
+  expect(body).toContain('<title>YiXuan</title>')
   expect(body.match(/<item>/g)?.length).toBeGreaterThan(0)
   expect(body).toMatch(/<link>https:\/\/mhaibaraai\.me\/docs\//)
   expect(body).toMatch(/<guid[^>]*>https:\/\/mhaibaraai\.cn\/docs\//)

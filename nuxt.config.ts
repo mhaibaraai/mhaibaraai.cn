@@ -1,7 +1,7 @@
 import pkg from './package.json'
 
 const SITE_URL = pkg.homepage
-const SITE_NAME = 'YiXuan 的开发随笔'
+const SITE_NAME = 'YiXuan'
 const localD1Id = '00000000-0000-0000-0000-000000000000'
 const databaseId = process.env.CLOUDFLARE_D1_DATABASE_ID || localD1Id
 
@@ -148,12 +148,12 @@ export default defineNuxtConfig({
   llms: {
     domain: SITE_URL,
     title: SITE_NAME,
-    description: '一个专注于技术分享与知识沉淀的个人网站。',
+    description: 'YiXuan 的个人站：工程笔记、开源项目、常用书签与日常配置。',
     full: {
       title: SITE_NAME,
-      description: '一个专注于技术分享与知识沉淀的个人网站。从代码片段到架构思考，这里是我在成为更优秀全栈工程师路上的所有笔记。'
+      description: 'YiXuan 的个人站。内容涵盖 Nuxt 工程、部署与运维、平台集成、开发环境与工具等实战笔记，以及 Movk 系列开源项目、个人配置与常用书签。'
     },
-    notes: ['技术分享', '知识沉淀', '开发随笔']
+    notes: ['Nuxt 工程', '部署与运维', '开源项目', '开发工具']
   },
 
   mcp: {

@@ -7,12 +7,12 @@ const { data: contributions } = await useFetch('/api/github/contributions', { ke
 
 const linkOf = (item: { url?: string, repo: string }) => item.url ?? `https://github.com/${item.repo}`
 
-useSeoMeta({ title: '项目', description: 'Movk 系列开源项目与日常小工具。' })
+useSeoMeta({ title: '项目', description: 'Movk 系列 Nuxt 与 Vue 开源生态，以及日常效率工具。' })
 </script>
 
 <template>
   <UContainer class="py-12 lg:py-16">
-    <PageMasthead kicker="Projects / 项目" title="项目" description="围绕 Nuxt 与 Vue 生态的开源库，以及解决自己问题的小工具。">
+    <PageMasthead kicker="Projects / 项目" title="项目" description="围绕 Nuxt 与 Vue 生态的开源项目，以及顺手解决日常问题的小工具。">
       <UButton to="https://github.com/mhaibaraai" target="_blank" color="neutral" variant="outline" icon="i-simple-icons-github">
         GitHub
       </UButton>

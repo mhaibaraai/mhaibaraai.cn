@@ -15,8 +15,8 @@ export default defineEventHandler(async (event) => {
   const feed = new Feed({
     id: FEED_ID,
     link: siteUrl,
-    title: 'YiXuan 的开发随笔',
-    description: '一个专注于技术分享与知识沉淀的个人网站。',
+    title: 'YiXuan',
+    description: 'YiXuan 的工程笔记：Nuxt 工程、部署运维、平台集成与开发工具。',
     language: 'zh-CN',
     copyright: `© ${new Date().getFullYear()} YiXuan`,
     favicon: `${siteUrl}/favicon.ico`,

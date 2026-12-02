@@ -18,12 +18,12 @@ const items = computed(() => [...(data.value?.items ?? [])]
   .sort((a, b) => b.date.localeCompare(a.date))
 )
 
-useSeoMeta({ title: '书影音', description: '读过、看过、听过、玩过的作品记录。' })
+useSeoMeta({ title: '书影音', description: '读过、看过、听过、玩过的作品与一句话短评。' })
 </script>
 
 <template>
   <UContainer class="py-12 lg:py-16">
-    <PageMasthead kicker="Shelf / 书影音" title="书影音" description="读过、看过、听过、玩过的作品，附一句话短评。" />
+    <PageMasthead kicker="Shelf / 书影音" title="书影音" description="读过、看过、听过、玩过的作品归档，随手记一句印象。" />
 
     <div class="flex gap-2 border-b border-default pb-4 overflow-x-auto">
       <UButton :variant="active ? 'ghost' : 'solid'" color="neutral" size="sm" @click="active = undefined">

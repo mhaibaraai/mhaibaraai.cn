@@ -33,9 +33,9 @@ export default defineAppConfig({
     { label: 'LLMs', icon: 'i-lucide-bot', to: '/llms.txt' }
   ],
   seo: {
-    titleTemplate: '%s · YiXuan 的开发随笔',
-    title: 'YiXuan 的开发随笔',
-    description: '一个专注于技术分享与知识沉淀的个人网站。'
+    titleTemplate: '%s · YiXuan',
+    title: 'YiXuan',
+    description: 'YiXuan 的个人站：记录 Nuxt 工程、部署运维与开发工具笔记，收纳开源项目、常用书签与日常配置。'
   },
   header: {
     title: 'YiXuan',

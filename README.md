@@ -1,6 +1,6 @@
 [![og](https://mhaibaraai.me/og-image.png)](https://mhaibaraai.me/)
 
-> YiXuan 的开发随笔：技术笔记、书签、配置与项目。
+> YiXuan 的个人站：工程笔记、开源项目、常用书签与日常配置。
 
 [![Version][version-src]][version-href]
 [![License][license-src]][license-href]
@@ -10,10 +10,10 @@
 
 | 路由 | 内容 |
 | --- | --- |
-| `/docs` | 技术笔记：前端基础、Vue、Nuxt、Java、实践指南、工具集、工作总结 |
+| `/docs` | 技术笔记：Nuxt 工程、部署与运维、平台集成、开发环境与工具 |
 | `/bookmarks` | 按分类整理的常用站点 |
 | `/start` | 浏览器起始页（Chrome 扩展 / Safari 主页） |
-| `/config` | Surge、Quantumult X 脱敏模板与规则集，Dotfiles |
+| `/config` | Surge、Quantumult X 脱敏模板与规则集，VS Code / Claude Code / iTerm2 配置 |
 | `/projects` | 开源项目与 GitHub 贡献热力图 |
 | `/now`、`/uses`、`/shelf`、`/friends`、`/guestbook` | 此刻、装备、书影音、友链、留言板 |
 

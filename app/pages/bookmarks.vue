@@ -10,7 +10,7 @@ const tabs = computed(() => filterBookmarks(categories.value).map(c => ({ title:
 
 useSeoMeta({
   title: '书签',
-  description: '按分类整理的常用站点：开发、AI、学习、设计、工具与娱乐。'
+  description: '按主题整理的常用站点，涵盖开发、AI、设计、工具与日常阅读。'
 })
 </script>
 
@@ -19,7 +19,7 @@ useSeoMeta({
     <PageMasthead
       kicker="Bookmarks / 书签"
       title="书签"
-      :description="`${total} 个常用站点，按主题归档。这里也是我浏览器的新标签页。`"
+      :description="`${total} 个常用站点，按主题归档，也是我的浏览器起始页。`"
     >
       <UButton to="/start" color="neutral" variant="outline" trailing-icon="i-lucide-arrow-up-right">
         打开起始页

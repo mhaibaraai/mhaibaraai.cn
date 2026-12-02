@@ -4,9 +4,9 @@ defineProps<{
 }>()
 
 const cards = [
-  { title: '书签', description: '娱乐、学习、工具……按分类整理的常用站点，也是我的浏览器起始页。', to: '/bookmarks', icon: 'i-lucide-bookmark', kicker: 'Bookmarks' },
-  { title: '配置中心', description: 'Surge、Quantumult X 脱敏模板与规则集，以及 zsh、Git、编辑器等 dotfiles。', to: '/config', icon: 'i-lucide-sliders-horizontal', kicker: 'Config' },
-  { title: 'Uses', description: '日常在用的硬件、软件与浏览器扩展清单。', to: '/uses', icon: 'i-lucide-laptop', kicker: 'Uses' }
+  { title: '书签', description: '按主题归档的常用站点，同时作为浏览器起始页使用。', to: '/bookmarks', icon: 'i-lucide-bookmark', kicker: 'Bookmarks' },
+  { title: '配置中心', description: 'Surge、Quantumult X 脱敏模板与规则集，以及 VS Code、Claude Code、iTerm2 配置。', to: '/config', icon: 'i-lucide-sliders-horizontal', kicker: 'Config' },
+  { title: 'Uses', description: '日常工作流里的硬件、软件与效率工具清单。', to: '/uses', icon: 'i-lucide-laptop', kicker: 'Uses' }
 ]
 </script>
 
