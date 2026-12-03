@@ -1,12 +1,16 @@
 /* global chrome */
-const START_URL = 'https://mhaibaraai.me/start'
-const BOOKMARKS_URL = 'https://mhaibaraai.me/api/bookmarks.json'
+const START_ORIGIN = 'https://mhaibaraai.me'
+const START_URL = `${START_ORIGIN}/start`
+const BOOKMARKS_URL = `${START_ORIGIN}/api/bookmarks.json`
 const CACHE_KEY = 'bookmarks'
-const TIMEOUT_MS = 2500
+const TIMEOUT_MS = 3000
 
 const frame = document.getElementById('start')
 const fallback = document.getElementById('fallback')
 const container = document.getElementById('categories')
+
+let ready = false
+let fallbackTimer
 
 function isHttpUrl(value) {
   try {
@@ -39,14 +43,25 @@ function renderFallback(data) {
   })
 
   container.replaceChildren(...sections)
+  frame.hidden = true
   fallback.hidden = false
+}
+
+function showFrame() {
+  ready = true
+  if (fallbackTimer) {
+    clearTimeout(fallbackTimer)
+    fallbackTimer = undefined
+  }
+  fallback.hidden = true
+  frame.hidden = false
 }
 
 async function fetchBookmarks() {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
   try {
-    const response = await fetch(BOOKMARKS_URL, { signal: controller.signal, cache: 'no-cache' })
+    const response = await fetch(BOOKMARKS_URL, { signal: controller.signal })
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
     return await response.json()
   } finally {
@@ -54,17 +69,53 @@ async function fetchBookmarks() {
   }
 }
 
-async function main() {
+async function showOfflineFallback() {
+  if (ready) return
+  const cached = await chrome.storage.local.get(CACHE_KEY)
+  if (cached[CACHE_KEY]) {
+    renderFallback(cached[CACHE_KEY])
+    return
+  }
+
   try {
     const data = await fetchBookmarks()
     await chrome.storage.local.set({ [CACHE_KEY]: data })
-    frame.src = START_URL
-    frame.hidden = false
+    if (!ready) renderFallback(data)
   } catch (error) {
-    console.warn('[newtab] 站点不可用，使用缓存书签：', error)
-    const cached = await chrome.storage.local.get(CACHE_KEY)
-    renderFallback(cached[CACHE_KEY])
+    console.warn('[newtab] 站点不可用且无本地缓存：', error)
+    renderFallback({ categories: [] })
   }
 }
 
-main()
+window.addEventListener('message', (event) => {
+  if (event.origin !== START_ORIGIN) return
+  const payload = event.data
+  if (!payload || typeof payload !== 'object') return
+
+  if (payload.type === 'yixuan:start-ready') {
+    showFrame()
+    return
+  }
+
+  if (payload.type === 'yixuan:bookmarks-sync' && Array.isArray(payload.categories)) {
+    showFrame()
+    chrome.storage.local.set({
+      [CACHE_KEY]: {
+        updatedAt: typeof payload.updatedAt === 'string' ? payload.updatedAt : new Date().toISOString(),
+        categories: payload.categories
+      }
+    }).catch((error) => {
+      console.warn('[newtab] 缓存书签失败：', error)
+    })
+  }
+})
+
+frame.addEventListener('error', () => {
+  showOfflineFallback()
+})
+
+fallbackTimer = setTimeout(() => {
+  showOfflineFallback()
+}, TIMEOUT_MS)
+
+frame.src = START_URL
