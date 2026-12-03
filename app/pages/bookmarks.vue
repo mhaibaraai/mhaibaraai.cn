@@ -1,12 +1,147 @@
 <script setup lang="ts">
-const { data: categories } = await useBookmarks()
+import type {
+  BookmarkCategoryInput,
+  BookmarkCategoryUpdate,
+  BookmarkItemInput,
+  BookmarkItemUpdate,
+  StoredBookmarkItem
+} from '~~/shared/schemas/bookmarks'
+
+const { data: snapshot } = await useBookmarks()
+const manager = useBookmarksManager(snapshot)
 
 const query = ref('')
 const active = ref<string>()
 
-const visible = computed(() => filterBookmarks(categories.value, { query: query.value, category: active.value }))
-const total = computed(() => filterBookmarks(categories.value).reduce((sum, c) => sum + c.items.length, 0))
-const tabs = computed(() => filterBookmarks(categories.value).map(c => ({ title: c.title, icon: c.icon })))
+const showUnlisted = computed(() =>
+  manager.editMode.value && (manager.isOwner.value || manager.storageMode.value === 'local')
+)
+
+const baseCategories = computed(() =>
+  filterBookmarks(manager.activeCategories.value, {
+    includeUnlisted: showUnlisted.value,
+    includeEmpty: manager.editMode.value
+  })
+)
+
+const visible = computed(() =>
+  filterBookmarks(baseCategories.value, {
+    query: query.value,
+    category: active.value,
+    includeUnlisted: showUnlisted.value,
+    includeEmpty: manager.editMode.value
+  })
+)
+
+const total = computed(() =>
+  baseCategories.value.reduce((sum, category) => sum + category.items.length, 0)
+)
+
+const tabs = computed(() =>
+  baseCategories.value.map(category => ({
+    id: category.id,
+    title: category.title,
+    icon: category.icon
+  }))
+)
+
+const hasQuery = computed(() => query.value.trim().length > 0)
+const canDragItems = computed(() => manager.editMode.value && !hasQuery.value)
+const canDragCategories = computed(() => canDragItems.value && !active.value)
+
+const sectionsRef = useTemplateRef<HTMLElement>('sectionsRef')
+const visibleCategoriesModel = computed(() => [...visible.value])
+
+useBookmarkSortable(sectionsRef, visibleCategoriesModel, {
+  enabled: canDragCategories,
+  handle: '[data-category-handle]',
+  draggable: '[data-category-section]',
+  onUpdate: (event) => {
+    restoreSortableDom(event)
+    const from = event.oldDraggableIndex ?? event.oldIndex
+    const to = event.newDraggableIndex ?? event.newIndex
+    if (from === undefined || to === undefined || from === to) return
+
+    nextTick(() => {
+      const ids = visible.value.map(category => category.id)
+      const [moved] = ids.splice(from, 1)
+      if (!moved) return
+      ids.splice(to, 0, moved)
+      manager.reorderCategories(ids)
+    })
+  }
+})
+
+const itemModalLoaded = ref(false)
+const itemModalOpen = ref(false)
+const categoryModalLoaded = ref(false)
+const categoryModalOpen = ref(false)
+const editingTarget = ref<{ categoryId: string, item: StoredBookmarkItem } | null>(null)
+const defaultCategoryId = ref<string>()
+const confirmingDeleteId = ref<string | null>(null)
+
+function openCreateItem(categoryId?: string) {
+  editingTarget.value = null
+  defaultCategoryId.value = categoryId ?? baseCategories.value[0]?.id
+  itemModalLoaded.value = true
+  itemModalOpen.value = true
+}
+
+function openEditItem(categoryId: string, item: StoredBookmarkItem) {
+  editingTarget.value = { categoryId, item }
+  defaultCategoryId.value = categoryId
+  itemModalLoaded.value = true
+  itemModalOpen.value = true
+}
+
+function openCategoryModal() {
+  categoryModalLoaded.value = true
+  categoryModalOpen.value = true
+}
+
+async function handleEnterEdit() {
+  await manager.enterEditMode()
+}
+
+async function handleCreateItem(payload: BookmarkItemInput) {
+  await manager.createItem(payload)
+  itemModalOpen.value = false
+}
+
+async function handleUpdateItem(id: string, payload: BookmarkItemUpdate) {
+  await manager.updateItem(id, payload)
+  itemModalOpen.value = false
+}
+
+async function handleDeleteItem(id: string) {
+  await manager.deleteItem(id)
+  confirmingDeleteId.value = null
+  itemModalOpen.value = false
+}
+
+async function handleCreateCategory(payload: BookmarkCategoryInput) {
+  await manager.createCategory(payload)
+}
+
+async function handleUpdateCategory(id: string, payload: BookmarkCategoryUpdate) {
+  await manager.updateCategory(id, payload)
+}
+
+async function handleDeleteCategory(id: string, moveToCategoryId?: string) {
+  await manager.deleteCategory(id, moveToCategoryId)
+}
+
+async function handleReorderCategories(orderedIds: string[]) {
+  await manager.reorderCategories(orderedIds)
+}
+
+async function handleReorderItems(categoryId: string, orderedIds: string[]) {
+  await manager.reorderItems(categoryId, orderedIds)
+}
+
+async function handleMoveItem(itemId: string, targetCategoryId: string, targetIndex: number) {
+  await manager.moveItem(itemId, targetCategoryId, targetIndex)
+}
 
 useSeoMeta({
   title: '书签',
@@ -15,105 +150,99 @@ useSeoMeta({
 </script>
 
 <template>
-  <UContainer class="py-12 lg:py-16">
+  <UContainer class="py-10 sm:py-12 lg:py-16">
     <PageMasthead
       kicker="Bookmarks / 书签"
       title="书签"
       :description="`${total} 个常用站点，按主题归档，也是我的浏览器起始页。`"
     >
-      <UButton to="/start" color="neutral" variant="outline" trailing-icon="i-lucide-arrow-up-right">
-        打开起始页
-      </UButton>
-    </PageMasthead>
-
-    <div class="sticky top-(--ui-header-height) md:top-[calc(var(--ui-header-height)+2rem)] z-10 -mx-4 p-4 bg-default/90 backdrop-blur-sm border-b border-default flex flex-col gap-4 md:flex-row md:items-center">
-      <UInput
-        v-model="query"
-        icon="i-lucide-search"
-        placeholder="搜索标题、域名或标签…"
-        variant="none"
-        class="md:w-72 border-b border-inverted"
-        aria-label="搜索书签"
-      />
-      <div class="flex gap-2 overflow-x-auto" role="tablist" aria-label="书签分类">
+      <div class="flex flex-wrap items-center gap-2">
+        <BookmarksManageBar
+          :edit-mode="manager.editMode.value"
+          :storage-mode="manager.storageMode.value"
+          :is-owner="manager.isOwner.value"
+          :logged-in="manager.loggedIn.value"
+          :user-login="manager.user.value?.login"
+          :oauth-configured="manager.oauthConfigured.value"
+          @enter-edit="handleEnterEdit"
+          @exit-edit="manager.exitEditMode"
+          @add-item="openCreateItem()"
+          @manage-categories="openCategoryModal"
+          @login-github="manager.loginWithGithub"
+          @logout="manager.logout"
+        />
         <UButton
-          :variant="active ? 'ghost' : 'solid'"
-          color="neutral"
+          to="/start"
           size="sm"
-          role="tab"
-          :aria-selected="!active"
-          @click="active = undefined"
-        >
-          全部
-        </UButton>
-        <UButton
-          v-for="tab in tabs"
-          :key="tab.title"
-          :icon="tab.icon"
-          :variant="active === tab.title ? 'solid' : 'ghost'"
           color="neutral"
-          size="sm"
-          role="tab"
-          :aria-selected="active === tab.title"
-          @click="active = active === tab.title ? undefined : tab.title"
+          variant="outline"
+          trailing-icon="i-lucide-arrow-up-right"
+          class="shrink-0"
         >
-          {{ tab.title }}
+          打开起始页
         </UButton>
       </div>
+    </PageMasthead>
+
+    <BookmarksFilterBar
+      v-model:query="query"
+      v-model:active="active"
+      :tabs="tabs"
+      :edit-mode="manager.editMode.value"
+      @reorder-categories="handleReorderCategories"
+    />
+
+    <div ref="sectionsRef" class="mt-2 sm:mt-4">
+      <BookmarksCategorySection
+        v-for="(category, index) in visible"
+        :key="category.id"
+        :category="category"
+        :index="index"
+        :edit-mode="manager.editMode.value"
+        :can-drag-categories="canDragCategories"
+        :can-drag-items="canDragItems"
+        :confirming-delete-id="confirmingDeleteId"
+        :busy="manager.busy.value"
+        @create-item="openCreateItem"
+        @edit-item="openEditItem"
+        @request-delete="confirmingDeleteId = $event"
+        @cancel-delete="confirmingDeleteId = null"
+        @confirm-delete="handleDeleteItem"
+        @reorder-items="handleReorderItems"
+        @move-item="handleMoveItem"
+      />
     </div>
-
-    <TransitionGroup tag="div" name="list" class="mt-4">
-      <section v-for="(category, index) in visible" :key="category.title" class="pt-12">
-        <header class="flex items-baseline gap-4 border-b border-inverted pb-3">
-          <span class="font-mono text-xs text-primary">{{ String(index + 1).padStart(2, '0') }}</span>
-          <h2 class="font-display text-3xl font-black text-highlighted">
-            {{ category.title }}
-          </h2>
-          <span class="text-sm text-muted hidden sm:inline">{{ category.description }}</span>
-          <span class="ms-auto kicker">{{ category.items.length }}</span>
-        </header>
-
-        <ul class="grid sm:grid-cols-2 lg:grid-cols-4 border-s border-default">
-          <li v-for="item in category.items" :key="item.url" class="border-e border-b border-default">
-            <a
-              :href="item.url"
-              target="_blank"
-              rel="noopener"
-              class="group flex h-full gap-3 p-4 transition-colors duration-300 hover:bg-elevated"
-            >
-              <BookmarksFavicon :url="item.url" :title="item.title" :icon="item.icon" />
-              <span class="min-w-0">
-                <span class="flex items-center gap-1 font-medium text-highlighted">
-                  <span class="truncate">{{ item.title }}</span>
-                  <UIcon name="i-lucide-arrow-up-right" class="size-3.5 shrink-0 opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
-                </span>
-                <span class="block text-xs text-muted truncate">{{ item.description ?? hostOf(item.url) }}</span>
-              </span>
-            </a>
-          </li>
-        </ul>
-      </section>
-    </TransitionGroup>
 
     <p v-if="!visible.length" class="py-24 text-center text-muted">
       没有找到与「{{ query }}」相关的书签。
     </p>
+
+    <LazyBookmarksItemModal
+      v-if="itemModalLoaded"
+      v-model:open="itemModalOpen"
+      :categories="manager.activeCategories.value"
+      :editing="editingTarget"
+      :default-category-id="defaultCategoryId"
+      :loading="manager.busy.value"
+      @create="handleCreateItem"
+      @update="handleUpdateItem"
+      @delete="handleDeleteItem"
+    />
+
+    <LazyBookmarksCategoryModal
+      v-if="categoryModalLoaded"
+      v-model:open="categoryModalOpen"
+      :categories="manager.activeCategories.value"
+      :storage-mode="manager.storageMode.value"
+      :loading="manager.busy.value"
+      @create-category="handleCreateCategory"
+      @update-category="handleUpdateCategory"
+      @delete-category="handleDeleteCategory"
+      @reorder-categories="handleReorderCategories"
+      @move-item="handleMoveItem"
+      @export-json="manager.exportJson"
+      @import-json="manager.importJson"
+      @reset-defaults="manager.resetBookmarks"
+    />
   </UContainer>
 </template>
-
-<style scoped>
-.list-enter-active,
-.list-leave-active {
-  transition: opacity 0.35s var(--ease-editorial), transform 0.35s var(--ease-editorial);
-}
-
-.list-enter-from,
-.list-leave-to {
-  opacity: 0;
-  transform: translateY(12px);
-}
-
-.list-leave-active {
-  position: absolute;
-}
-</style>

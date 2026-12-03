@@ -23,7 +23,7 @@ defineProps<{
           </p>
         </MotionReveal>
       </div>
-      <div v-if="$slots.default" class="flex gap-3 shrink-0">
+      <div v-if="$slots.default" class="flex min-w-0 max-w-full flex-wrap gap-3 md:shrink-0">
         <slot />
       </div>
     </div>

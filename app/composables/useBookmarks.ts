@@ -1,8 +1,29 @@
-import type { BookmarkCategory } from '~~/shared/schemas/bookmarks'
+import type { BookmarksSnapshot } from '~~/shared/schemas/bookmarks'
 
-export function useBookmarks() {
-  return useAsyncData('bookmarks', () => queryCollection('bookmarks').all(), {
-    transform: (rows): BookmarkCategory[] => rows.map(({ title, icon, order, description, items }) => ({ title, icon, order, description, items })),
-    default: (): BookmarkCategory[] => []
+export interface UseBookmarksOptions {
+  includeUnlisted?: boolean
+}
+
+const emptySnapshot = (): BookmarksSnapshot => ({
+  version: 0,
+  updatedAt: '',
+  categories: []
+})
+
+export function useBookmarks(options: UseBookmarksOptions = {}) {
+  const includeUnlisted = options.includeUnlisted ?? false
+  const key = includeUnlisted ? 'bookmarks:all' : 'bookmarks:public'
+
+  const result = useFetch<BookmarksSnapshot>('/api/bookmarks', {
+    key,
+    query: includeUnlisted ? { includeUnlisted: '1' } : undefined,
+    default: emptySnapshot
   })
+
+  const categories = computed(() => result.data.value?.categories ?? [])
+
+  return {
+    ...result,
+    categories
+  }
 }

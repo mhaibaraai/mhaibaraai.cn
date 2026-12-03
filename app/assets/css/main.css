@@ -24,3 +24,27 @@
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.bookmark-sortable-ghost {
+  opacity: 0.45;
+  border-style: dashed !important;
+  border-color: var(--ui-primary) !important;
+  background-color: color-mix(in oklab, var(--ui-primary) 8%, transparent);
+}
+
+.bookmark-sortable-chosen {
+  background-color: var(--ui-bg-elevated);
+}
+
+.bookmark-sortable-drag {
+  box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.12);
+  outline: 1px solid var(--ui-primary);
+}

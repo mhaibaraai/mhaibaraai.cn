@@ -18,12 +18,16 @@ defineShortcuts({
   '/': () => input.value?.inputRef.focus()
 })
 
-onMounted(() => input.value?.inputRef.focus())
+onMounted(() => {
+  if (window.matchMedia('(pointer: fine)').matches) {
+    input.value?.inputRef.focus()
+  }
+})
 </script>
 
 <template>
   <form class="w-full" role="search" @submit.prevent="submit">
-    <div class="flex items-center gap-3 border-b-2 border-inverted pb-2">
+    <div class="flex items-center gap-2 sm:gap-3 border-b-2 border-inverted pb-2">
       <UDropdownMenu
         :items="SEARCH_ENGINES.map(e => ({ label: e.label, icon: e.icon, onSelect: () => { engineId = e.id } }))"
         :content="{ align: 'start' }"
@@ -34,9 +38,9 @@ onMounted(() => input.value?.inputRef.focus())
           :icon="engine.icon"
           :aria-label="`当前搜索引擎：${engine.label}`"
           trailing-icon="i-lucide-chevron-down"
-          class="font-mono text-xs"
+          class="shrink-0 font-mono text-xs"
         >
-          {{ engine.label }}
+          <span class="hidden sm:inline">{{ engine.label }}</span>
         </UButton>
       </UDropdownMenu>
 
@@ -45,8 +49,8 @@ onMounted(() => input.value?.inputRef.focus())
         v-model="query"
         variant="none"
         size="xl"
-        class="flex-1"
-        :ui="{ base: 'font-display text-2xl sm:text-3xl px-0' }"
+        class="min-w-0 flex-1"
+        :ui="{ base: 'font-display text-lg sm:text-2xl lg:text-3xl px-0' }"
         placeholder="搜索，或输入网址"
         aria-label="搜索或输入网址"
         autocomplete="off"
@@ -54,9 +58,9 @@ onMounted(() => input.value?.inputRef.focus())
         @keydown.shift.tab.prevent="cycle(-1)"
       />
 
-      <UButton type="submit" icon="i-lucide-arrow-right" aria-label="搜索" />
+      <UButton type="submit" icon="i-lucide-arrow-right" class="shrink-0" aria-label="搜索" />
     </div>
-    <p class="mt-2 kicker">
+    <p class="mt-2 hidden sm:block kicker">
       <kbd>/</kbd> 聚焦 · <kbd>Tab</kbd> 切换引擎 · <kbd>Enter</kbd> 搜索
     </p>
   </form>

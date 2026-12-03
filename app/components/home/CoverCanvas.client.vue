@@ -6,9 +6,13 @@ const { width, height } = useElementSize(canvas)
 
 const LINES = 26
 const STEP = 12
+const FRAME_INTERVAL_MS = 1000 / 30
 
 let frame = 0
+let idleTimer: ReturnType<typeof setTimeout> | undefined
+let idleHandle: number | undefined
 let time = 0
+let lastDraw = 0
 
 function draw(ctx: CanvasRenderingContext2D, color: string) {
   const w = width.value
@@ -33,6 +37,18 @@ function draw(ctx: CanvasRenderingContext2D, color: string) {
   }
 }
 
+function cancelScheduled() {
+  cancelAnimationFrame(frame)
+  if (idleTimer !== undefined) {
+    clearTimeout(idleTimer)
+    idleTimer = undefined
+  }
+  if (idleHandle !== undefined && typeof cancelIdleCallback === 'function') {
+    cancelIdleCallback(idleHandle)
+    idleHandle = undefined
+  }
+}
+
 function setup() {
   const el = canvas.value
   const ctx = el?.getContext('2d')
@@ -44,27 +60,34 @@ function setup() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
   const color = getComputedStyle(el).color
-  cancelAnimationFrame(frame)
+  cancelScheduled()
+  draw(ctx, color)
 
-  if (reducedMotion.value === 'reduce') {
-    draw(ctx, color)
-    return
-  }
+  if (reducedMotion.value === 'reduce') return
 
-  const loop = () => {
-    if (visible.value) {
-      time += 0.004
-      draw(ctx, color)
+  const startLoop = () => {
+    const loop = (now: number) => {
+      if (visible.value && document.visibilityState === 'visible' && now - lastDraw >= FRAME_INTERVAL_MS) {
+        lastDraw = now
+        time += 0.008
+        draw(ctx, color)
+      }
+      frame = requestAnimationFrame(loop)
     }
     frame = requestAnimationFrame(loop)
   }
-  loop()
+
+  if (typeof requestIdleCallback === 'function') {
+    idleHandle = requestIdleCallback(startLoop, { timeout: 300 })
+  } else {
+    idleTimer = setTimeout(startLoop, 120)
+  }
 }
 
 const colorMode = useColorMode()
 watch([width, height, reducedMotion, () => colorMode.value], setup, { flush: 'post' })
 onMounted(setup)
-onBeforeUnmount(() => cancelAnimationFrame(frame))
+onBeforeUnmount(cancelScheduled)
 </script>
 
 <template>

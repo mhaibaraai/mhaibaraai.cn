@@ -5,16 +5,34 @@ const props = defineProps<{
   icon?: string
 }>()
 
-const failed = ref(false)
+const failedHosts = new Set<string>()
+const host = computed(() => hostOf(props.url))
+const resolvedIcon = computed(() => resolveBookmarkIcon(props.url, props.icon))
 const src = computed(() => faviconUrl(props.url))
+const mounted = ref(false)
+const failed = ref(false)
+
+onMounted(() => {
+  mounted.value = true
+})
+
+watch(host, (value) => {
+  failed.value = import.meta.client && value ? failedHosts.has(value) : false
+}, { immediate: true })
+
+function handleError() {
+  failed.value = true
+  if (import.meta.client && host.value) {
+    failedHosts.add(host.value)
+  }
+}
 </script>
 
 <template>
   <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-sm bg-elevated overflow-hidden">
-    <UIcon v-if="icon" :name="icon" class="size-4.5 text-highlighted" />
-    <span v-else-if="failed" class="font-display text-sm font-bold text-primary">{{ title.slice(0, 1) }}</span>
+    <UIcon v-if="resolvedIcon" :name="resolvedIcon" class="size-4.5 text-highlighted" />
     <img
-      v-else
+      v-else-if="mounted && !failed && src"
       :src="src"
       alt=""
       width="18"
@@ -23,7 +41,8 @@ const src = computed(() => faviconUrl(props.url))
       decoding="async"
       referrerpolicy="no-referrer"
       class="size-4.5"
-      @error="failed = true"
+      @error="handleError"
     >
+    <span v-else class="font-display text-sm font-bold text-primary">{{ title.slice(0, 1) }}</span>
   </span>
 </template>
