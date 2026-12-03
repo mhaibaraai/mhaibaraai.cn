@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { bookmarkCategorySchema } from '~~/shared/schemas/bookmarks'
 import type { BookmarkCategory } from '~~/shared/schemas/bookmarks'
-import { faviconUrl, filterBookmarks, hostOf } from '~~/shared/utils/bookmarks'
+import { faviconUrl, filterBookmarks, hostOf, isValidFaviconHost } from '~~/shared/utils/bookmarks'
 
 const categories: BookmarkCategory[] = [
   {
@@ -33,6 +33,15 @@ describe('filterBookmarks', () => {
     expect(result[1]!.items).toHaveLength(2)
   })
 
+  it('includeEmpty 且无搜索词时保留空分类', () => {
+    const withEmpty = [
+      ...categories,
+      { title: '空分类', icon: 'i-lucide-folder', order: 3, items: [] }
+    ]
+    expect(filterBookmarks(withEmpty, { includeEmpty: true }).map(c => c.title)).toEqual(['娱乐', '学习', '空分类'])
+    expect(filterBookmarks(withEmpty, { includeEmpty: true, query: 'mdn' }).map(c => c.title)).toEqual(['学习'])
+  })
+
   it('按标题、描述、标签、域名模糊匹配，并移除空分类', () => {
     expect(filterBookmarks(categories, { query: 'web' }).flatMap(c => c.items.map(i => i.title))).toEqual(['MDN'])
     expect(filterBookmarks(categories, { query: 'VIDEO' }).map(c => c.title)).toEqual(['娱乐'])
@@ -51,14 +60,26 @@ describe('filterBookmarks', () => {
   })
 })
 
-describe('hostOf / faviconUrl', () => {
+describe('hostOf / isValidFaviconHost / faviconUrl', () => {
   it('提取去掉 www 的主机名', () => {
     expect(hostOf('https://www.bilibili.com/v/popular')).toBe('bilibili.com')
     expect(hostOf('not a url')).toBe('')
   })
 
-  it('生成 favicon 地址', () => {
-    expect(faviconUrl('https://github.com/nuxt')).toBe('https://icons.duckduckgo.com/ip3/github.com.ico')
+  it('校验合法的公网域名并拦截内网地址', () => {
+    expect(isValidFaviconHost('github.com')).toBe(true)
+    expect(isValidFaviconHost('docs.nuxt.com')).toBe(true)
+    expect(isValidFaviconHost('localhost')).toBe(false)
+    expect(isValidFaviconHost('127.0.0.1')).toBe(false)
+    expect(isValidFaviconHost('nas.local')).toBe(false)
+    expect(isValidFaviconHost('api.internal')).toBe(false)
+    expect(isValidFaviconHost('')).toBe(false)
+  })
+
+  it('生成同源 favicon 代理地址', () => {
+    expect(faviconUrl('https://github.com/nuxt')).toBe('/api/favicon?host=github.com')
+    expect(faviconUrl('http://127.0.0.1:3000')).toBe('')
+    expect(faviconUrl('not a url')).toBe('')
   })
 })
 

@@ -30,7 +30,8 @@ export default defineNuxtConfig({
   extends: ['@movk/nuxt-docs'],
 
   modules: [
-    '@nuxt/eslint'
+    '@nuxt/eslint',
+    'nuxt-auth-utils'
   ],
 
   $production: {
@@ -39,6 +40,14 @@ export default defineNuxtConfig({
     },
     content: {
       database: { type: 'd1', bindingName: 'DB' }
+    },
+    runtimeConfig: {
+      session: {
+        cookie: {
+          sameSite: 'none',
+          secure: true
+        }
+      }
     },
     nitro: {
       preset: 'cloudflare_module',
@@ -102,6 +111,10 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    bookmarksOwnerGithub: 'mhaibaraai',
+    session: {
+      maxAge: 60 * 60 * 24 * 30
+    },
     public: {
       version: pkg.version,
       siteUrl: SITE_URL
@@ -109,7 +122,8 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    '/start': { headers: { 'Content-Security-Policy': 'frame-ancestors \'self\' chrome-extension:' }, robots: false },
+    '/bookmarks': { prerender: false },
+    '/start': { prerender: false, headers: { 'Content-Security-Policy': 'frame-ancestors \'self\' chrome-extension:' }, robots: false },
     ...movedNoteRedirects,
     '/docs': { redirect: '/docs/nuxt/nuxt-ui-component-detection', prerender: false },
     '/docs/nuxt': { redirect: '/docs/nuxt/nuxt-ui-component-detection', prerender: false },
@@ -128,7 +142,7 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      routes: ['/rss.xml', '/api/bookmarks.json']
+      routes: ['/rss.xml']
     }
   },
 
@@ -162,7 +176,7 @@ export default defineNuxtConfig({
   },
 
   robots: {
-    disallow: ['/start']
+    disallow: ['/start', '/api/bookmarks/', '/api/favicon', '/auth/']
   },
 
   sitemap: {
