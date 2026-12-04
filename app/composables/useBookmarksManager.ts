@@ -36,7 +36,7 @@ export function notifyParentBookmarksSync(categories: readonly StoredBookmarkCat
 
 export function useBookmarksManager(remoteSnapshot: Ref<BookmarksSnapshot | null | undefined>, options: { includeUnlisted?: boolean } = {}) {
   const toast = useToast()
-  const { loggedIn, user, openInPopup, fetch: fetchSession, clear: clearSession } = useUserSession()
+  const { loggedIn, user, fetch: fetchSession, clear: clearSession } = useUserSession()
 
   const editMode = useState('bookmarks:edit-mode', () => false)
   const localEnabled = useState('bookmarks:local-enabled', () => false)
@@ -401,16 +401,34 @@ export function useBookmarksManager(remoteSnapshot: Ref<BookmarksSnapshot | null
     return await runLocalMutation(() => normalized, '已导入本地书签配置')
   }
 
-  let activeAuthListener: ((event: MessageEvent) => void) | undefined
+  let activeMessageListener: ((event: MessageEvent) => void) | undefined
+  let activeStorageListener: ((event: StorageEvent) => void) | undefined
 
-  function cleanupAuthListener() {
-    if (import.meta.client && activeAuthListener) {
-      window.removeEventListener('message', activeAuthListener)
-      activeAuthListener = undefined
+  function cleanupAuthListeners() {
+    if (!import.meta.client) return
+    if (activeMessageListener) {
+      window.removeEventListener('message', activeMessageListener)
+      activeMessageListener = undefined
+    }
+    if (activeStorageListener) {
+      window.removeEventListener('storage', activeStorageListener)
+      activeStorageListener = undefined
     }
   }
 
-  onScopeDispose(cleanupAuthListener)
+  onScopeDispose(cleanupAuthListeners)
+
+  async function handleAuthComplete() {
+    cleanupAuthListeners()
+    await fetchSession()
+    if (isOwner.value) {
+      await ensureCloudEditableLoaded()
+      editMode.value = true
+      toast.add({ title: `欢迎回来，${user.value?.login}`, description: '已切换到云端 D1 同步模式', color: 'success' })
+    } else if (loggedIn.value) {
+      toast.add({ title: `已登录 @${user.value?.login}`, description: '你可使用浏览器本地自定义书签', color: 'info' })
+    }
+  }
 
   function loginWithGithub() {
     if (oauthConfigured.value === false) {
@@ -422,23 +440,29 @@ export function useBookmarksManager(remoteSnapshot: Ref<BookmarksSnapshot | null
       return
     }
 
-    cleanupAuthListener()
-    activeAuthListener = async (event: MessageEvent) => {
+    cleanupAuthListeners()
+    activeMessageListener = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return
-      if ((event.data as { type?: string } | null)?.type !== 'yixuan:auth-complete') return
-      cleanupAuthListener()
-      await fetchSession()
-      if (isOwner.value) {
-        await ensureCloudEditableLoaded()
-        editMode.value = true
-        toast.add({ title: `欢迎回来，${user.value?.login}`, description: '已切换到云端 D1 同步模式', color: 'success' })
-      } else if (loggedIn.value) {
-        toast.add({ title: `已登录 @${user.value?.login}`, description: '你可使用浏览器本地自定义书签', color: 'info' })
-      }
+      if ((event.data as { type?: string } | null)?.type !== AUTH_COMPLETE_MESSAGE_TYPE) return
+      void handleAuthComplete()
+    }
+    activeStorageListener = (event: StorageEvent) => {
+      if (event.key !== AUTH_POPUP_STORAGE_KEY) return
+      void handleAuthComplete()
     }
 
-    window.addEventListener('message', activeAuthListener)
-    openInPopup('/auth/github')
+    window.addEventListener('message', activeMessageListener)
+    window.addEventListener('storage', activeStorageListener)
+
+    const popup = openAuthPopup('/auth/github')
+    if (!popup) {
+      cleanupAuthListeners()
+      toast.add({
+        title: '登录弹窗已被浏览器拦截',
+        description: '请允许当前站点弹出窗口后重试。',
+        color: 'warning'
+      })
+    }
   }
 
   async function logout() {
